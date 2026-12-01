@@ -11,7 +11,7 @@ const H=(v,n,t)=>{let b=-1,i=0;o:for(let r=n[1];r<=n[3];r++)for(let c=n[0];c<=n[
 const j=(A,a,b=a)=>{for(const g of A)if(g.length==4){for(let r=g[1];r<=g[3];r++)for(let c=g[0];c<=g[2];c++)a(V(r*26+c))}else b(tr(()=>e(g)))};
 const bd=(d,r,c)=>{if(r<1||c<1)tx(1);if(r>d[3]-d[1]+1||c>d[2]-d[0]+1)tx(2)},gc=(d,r,c)=>th(V((d[1]+r-1)*26+d[0]+c-1));
 const ds=(y,m,d)=>{y-=m<=2;const e=fl(y/400),o=y-e*400;return e*146097+o*365+fl(o/4)-fl(o/100)+fl((153*((m+9)%12)+2)/5)+d-693900};
-const NM='SUM AVERAGE MIN MAX COUNT CONCAT IF VLOOKUP INDEX MATCH LEFT RIGHT LEN DATE YEAR MONTH DAY'.split(' '),MN='11111123221113111',MX='00000034332213111',OPS='= <> < > <= >= & + - * / ^'.split(' ');
+const NM='SUM AVERAGE MIN MAX COUNT CONCAT IF VLOOKUP INDEX MATCH LEFT RIGHT LEN DATE YEAR MONTH DAY'.split(' '),MN='23221113111',MX='34332213111',OPS='= <> < > <= >= & + - * / ^'.split(' ');
 const e=n=>{let a,b;const t=n.length;
 if(t<2)return th(n[0]);
 if(t==4)return n[0]==n[2]&&n[1]==n[3]?th(V(n[1]*26+n[0])):tx(1);
@@ -19,7 +19,7 @@ if(t==3){const o=n[0];a=e(n[1]);
 if(o==6)return T(a)+T(e(n[2]));
 if(o>6){a=N(a);b=N(e(n[2]));return o==7?F(a+b):o==8?F(a-b):o==9?F(a*b):o==10?b?F(a/b):tx(0):a==0?b==0?tx(5):b<0?tx(0):0:F(a**b)}
 b=e(n[2]);if(a==null)a=DF[K(b)];if(b==null)b=DF[K(a)];const c=K(a)-K(b)||Q(a,b);return!c?o<1||o>3:c<0?o==1||o==2||o==4:o%2>0}
-const o=n[0],A=n[1],i=NM.indexOf(o),m=A.length;if(i<0)tx(3);if(m<+MN[i]||+MX[i]&&m>+MX[i])tx(1);
+const o=n[0],A=n[1],i=NM.indexOf(o),m=A.length;if(i<0)tx(3);if(m<(i<6?1:+MN[i-6])||i>5&&m>+MX[i-6])tx(1);
 if(i<4){const a=[];j(A,v=>E(v)?th(v):+v===v&&a.push(v),v=>a.push(N(th(v))));if(i>1)return a.length?Math[i==2?'min':'max'](...a):0;const s=a.reduce((x,y)=>x+y,0);if(i&&!a.length)tx(0);return F(i?s/a.length:s)}
 if(i==4){let k=0;j(A,v=>+v===v&&k++,v=>v!=null&&!E(tr(()=>N(th(v))))&&k++);return k}
 if(i==5){let s='';j(A,v=>s+=T(th(v)));return s}
